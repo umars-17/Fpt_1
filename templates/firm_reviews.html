@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ firm_name }} Reviews | FX Prop Traders</title>
+
+    <!-- Base CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/new_homepage.css') }}">
+    <!-- Custom Reviews CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/firm_reviews.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar Reused -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='assets/fpt_logo.jpg') }}" alt="FX Prop Traders"
+                    class="brand-logo" />
+                <span>FX Prop Traders</span>
+            </a>
+            <div class="nav-cta">
+                <button class="btn_hero" onclick="window.location.href='{{ url_for('home') }}'">Back directly to
+                    Home</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="reviews-container">
+
+        <!-- Header Card -->
+        <div class="reviews-header-card">
+            <div class="header-left">
+                <div class="firm-logo-lg">
+                    <img src="{{ firm.header_info.logo }}" alt="{{ firm_name }}"
+                        onerror="this.src='/static/assets/fpt_logo.jpg'">
+                </div>
+                <div class="header-info">
+                    <h1>{{ firm_name }}</h1>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="https://flagcdn.com/24x18/{{ 'vn' if 'Vietnam' in firm.header_info.country else 'un' }}.png"
+                            alt="flag" onerror="this.style.display='none'">
+                        <span style="color:#aaa;">{{ firm.header_info.rating.total_reviews }} reviews</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-rating-badge">
+                    <span class="header-score">{{ firm.header_info.rating.score }}</span>
+                    <div class="header-stars">
+                        {% set score = firm.header_info.rating.score | float %}
+                        {% for i in range(5) %}
+                        {% if score >= i + 1 %}
+                        <i class="fa-solid fa-star"></i>
+                        {% elif score > i %}
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                        {% else %}
+                        <i class="fa-regular fa-star"></i>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                <span class="satisfaction-text">Trader's Satisfaction</span>
+            </div>
+        </div>
+
+        <!-- Reviews List -->
+        <div class="reviews-grid">
+            {% if reviews %}
+            {% for review in reviews %}
+            <div class="review-card">
+                <div class="review-top">
+                    <!-- Profile + Rating -->
+                    <div class="left-col">
+                        <div class="reviewer-profile">
+                            <div class="avatar-circle">
+                                {{ review.first_name[0] if review.first_name else 'U' }}
+                            </div>
+                            <div class="reviewer-info">
+                                <h3>{{ review.first_name }} {{ review.last_name }}</h3>
+                                <div class="reviewer-meta">
+                                    <!-- Placeholder Flag - DB doesn't have user country yet -->
+                                    <img src="https://flagcdn.com/20x15/un.png" class="flag-icon" alt="Country">
+                                    <span> | {{ review.reviews_count or 1 }} reviews</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 16px;">
+                            <div class="review-rating-pill">
+                                <span class="pill-score">{{ review.rating }}</span>
+                                <div class="pill-stars">
+                                    {% set r_score = review.rating | float %}
+                                    {% for i in range(5) %}
+                                    {% if r_score >= i + 1 %}
+                                    <i class="fa-solid fa-star"></i>
+                                    {% elif r_score > i %}
+                                    <i class="fa-solid fa-star-half-stroke"></i>
+                                    {% else %}
+                                    <i class="fa-regular fa-star"></i>
+                                    {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <span class="pill-label">Trader's Satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="review-stats-group">
+                        <div class="stat-box">
+                            <span class="stat-label">Account Size</span>
+                            <div class="stat-value">
+                                {{ review.account_size or '$100K' }}
+                                <div style="height:2px; background:#7000ff; width:30px; margin-top:2px;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Program</span>
+                            <div class="stat-value">
+                                <span class="program-tag">{{ review.evaluation_type or '2 Steps' }}</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Reached Payout</span>
+                            <div class="stat-value">
+                                <!-- Placeholder Logic as field doesn't exist -->
+                                <span class="status-badge no"><i class="fa-solid fa-xmark"></i> No</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Certificates</span>
+                            <div class="stat-value">
+                                <div class="cert-box">
+                                    <div class="cert-thumb"></div>
+                                    <span class="cert-count">+0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Text -->
+                <div class="review-content">
+                    <span class="review-date"><i class="fa-regular fa-calendar"></i>
+                        {% if review.created_at %}
+                        {{ review.created_at.strftime('%B %d, %Y') }}
+                        {% else %}
+                        Unknown Date
+                        {% endif %}
+                    </span>
+                    <p class="review-body">
+                        {{ review.review_text }}
+                    </p>
+                    <!-- <a class="read-more">Read More <i class="fa-solid fa-chevron-down"></i></a> -->
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div style="text-align:center; padding: 40px; color: #888;">
+                <h3>No reviews yet for this firm.</h3>
+                <p>Be the first to leave a review!</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consistency Calculator | FX Prop Traders</title>
+    <meta name="description" content="Calculate your trading consistency to ensure you meet prop firm rules." />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/new_homepage.css') }}">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='assets/favicon_io/favicon.ico') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .calc-container {
+            max-width: 600px;
+            margin: 140px auto 80px;
+            padding: 40px;
+            background: rgba(23, 25, 50, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .calc-container h2 {
+            font-family: 'Clash Display', sans-serif;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .input-group input:focus {
+            border-color: #7000ff;
+            background: rgba(30, 32, 70, 0.6);
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #7000ff 0%, #00c6ff 100%);
+            border: none;
+            border-radius: 100px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(112, 0, 255, 0.4);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result.success {
+            background: rgba(0, 255, 128, 0.15);
+            color: #00ff80;
+            border: 1px solid rgba(0, 255, 128, 0.3);
+        }
+
+        .result.error {
+            background: rgba(255, 0, 85, 0.15);
+            color: #ff0055;
+            border: 1px solid rgba(255, 0, 85, 0.3);
+        }
+
+        .result.calculating {
+            display: block;
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="spline-bg" aria-hidden="true" style="opacity: 0.3;">
+        <div class="spline-overlay"></div>
+    </div>
+
+    <!-- NAV -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='assets/fpt_logo.jpg') }}" alt="FX Prop Traders"
+                    class="brand-logo">
+                <span>FX Prop Traders</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}#firms">Firms</a>
+                <a href="{{ url_for('home') }}#compare-firm">Compare Firm</a>
+                <a href="{{ url_for('home') }}#payout">Payout</a>
+                <a href="{{ url_for('home') }}#reviews">Reviews</a>
+                <a href="{{ url_for('home') }}#about">About</a>
+
+                <!-- Tools Dropdown -->
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle" style="color: #ffffff;">
+                        Tools <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('consistency_calculator') }}">Consistency Calculator</a>
+                        <a href="{{ url_for('news_calendar') }}">News Calendar</a>
+                        <a href="#">Journal</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="nav-cta">
+                <button class="btn_hero" onclick="window.location.href='{{ url_for('login') }}'">
+                    Login
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Calculator Section -->
+    <div class="calc-container">
+        <h2>Consistency Calculator</h2>
+        <div class="input-group">
+            <input type="number" id="highestProfit" placeholder="Highest Profit in a Day" />
+        </div>
+        <div class="input-group">
+            <input type="number" id="totalProfit" placeholder="Total Profit" />
+        </div>
+        <div class="input-group">
+            <input type="number" id="consistencyLimit" placeholder="Consistency Limit (%)" />
+        </div>
+        <button class="calc-btn" onclick="calculateConsistency()">Check Consistency</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container center">
+            © <span id="year"></span> FX Prop Traders
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function calculateConsistency() {
+            const resultElement = document.getElementById('result');
+            resultElement.className = 'result calculating';
+            resultElement.innerHTML = "Calculating...";
+
+            setTimeout(() => {
+                const highestProfit = parseFloat(document.getElementById('highestProfit').value);
+                const totalProfit = parseFloat(document.getElementById('totalProfit').value);
+                const consistencyLimit = parseFloat(document.getElementById('consistencyLimit').value);
+
+                if (isNaN(highestProfit) || isNaN(totalProfit) || isNaN(consistencyLimit) || totalProfit <= 0) {
+                    resultElement.className = 'result error show';
+                    resultElement.innerHTML = "⚠️ Please enter valid values.";
+                    return;
+                }
+
+                const maxAllowed = (consistencyLimit / 100) * totalProfit;
+
+                if (highestProfit <= maxAllowed) {
+                    resultElement.className = 'result success show';
+                    resultElement.innerHTML = `
+            ✅ You meet the consistency rule! <br>
+            Maximum allowed per day: <b>$${maxAllowed.toFixed(2)}</b>
+          `;
+                } else {
+                    const requiredTotal = highestProfit / (consistencyLimit / 100);
+                    const moreNeeded = requiredTotal - totalProfit;
+
+                    resultElement.className = 'result error show';
+                    resultElement.innerHTML = `
+            ❌ You do NOT meet consistency. <br>
+            ➡️ You need at least <b>$${moreNeeded.toFixed(2)}</b> more total profit.<br>
+            ➡️ Maximum allowed in one day: <b>$${maxAllowed.toFixed(2)}</b>
+          `;
+                }
+            }, 800);
+        }
+    </script>
+
+</body>
+
+</html>

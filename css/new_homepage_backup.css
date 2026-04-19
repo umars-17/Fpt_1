@@ -1,0 +1,1028 @@
+/* Font Logic Imports handled in HTML for performance */
+
+:root {
+  /* Core Colors */
+  --bg-dark: #030014;
+  --bg-card: rgba(23, 25, 50, 0.4);
+  --bg-card-hover: rgba(30, 32, 70, 0.6);
+  --primary: #7000ff;
+  --primary-glow: rgba(112, 0, 255, 0.5);
+  --secondary: #00f3ff;
+  --secondary-glow: rgba(0, 243, 255, 0.5);
+  --text-main: #ffffff;
+  --text-muted: #9ca3af;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Gradients */
+  --gradient-text: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+  --gradient-btn: linear-gradient(90deg, #7000ff 0%, #00c6ff 100%);
+  --gradient-btn-hover: linear-gradient(90deg, #8a2be2 0%, #00d4ff 100%);
+
+  /* Spacing & Layout */
+  --container-width: 1280px;
+  --header-height: 80px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+
+  /* Animation */
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Background Effects --- */
+.spline-bg {
+  position: fixed;
+  top: 15%;
+  right: -35%;
+  /* Pivot to the right */
+  left: auto;
+  /* Release left anchor */
+  width: 70%;
+  /* Occupy right side of screen */
+  height: 100vh;
+  z-index: -1;
+  opacity: var(--spline-opacity, 1);
+  transition: opacity 0.1s linear;
+  /* pointer-events: none; Removed to allow interaction */
+  /* Zoom in effect */
+  transform: scale(1.8);
+  transform-origin: center right;
+}
+
+.spline-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(3, 0, 20, 0.3) 0%, var(--bg-dark) 80%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --- Utilities --- */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #b0f3f1, #ffcfdf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+/* --- Header & Nav --- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(3, 0, 20, 0.5);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--text-main);
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-main);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dropdown-toggle i {
+  font-size: 0.75rem;
+  transition: transform var(--transition-fast);
+}
+
+.dropdown:hover .dropdown-toggle i {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #0f1126;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  min-width: 160px;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-fast);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+}
+
+.btn_hero {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  transition: var(--transition-fast);
+}
+
+.btn_hero:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--text-main);
+}
+
+/* --- Hero Section --- */
+.hero {
+  padding-top: calc(var(--header-height) + 80px);
+  padding-bottom: 60px;
+  position: relative;
+}
+
+.hero-left {
+  max-width: 700px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(112, 0, 255, 0.15);
+  border: 1px solid rgba(112, 0, 255, 0.3);
+  border-radius: 100px;
+  font-size: 0.875rem;
+  color: #c4b5fd;
+  margin-bottom: 24px;
+  backdrop-filter: blur(4px);
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--secondary);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--secondary);
+}
+
+h1#hero-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 4.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  max-width: 500px;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+}
+
+.btn.hero-btn {
+  background: var(--gradient-btn);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(112, 0, 255, 0.4);
+  transition: var(--transition-smooth);
+}
+
+.btn.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(112, 0, 255, 0.6);
+  background: var(--gradient-btn-hover);
+}
+
+/* --- Stats --- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-top: 80px;
+}
+
+.stat {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: var(--transition-fast);
+}
+
+.stat:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+  font-size: 1.25rem;
+}
+
+.stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.discount-stat .stat-icon {
+  color: #ff0055;
+  background: rgba(255, 0, 85, 0.1);
+}
+
+/* --- Pricing / Tables (The "Cool" Part) --- */
+.pricing {
+  padding: 100px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+/* Toggle Buttons */
+.pricing-buttons {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px;
+  border-radius: 100px;
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 40px;
+  border: 1px solid var(--glass-border);
+}
+
+.btn.pricing-btn {
+  padding: 10px 24px;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+.btn.pricing-btn.active {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Filters */
+.filters-container {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.search-wrapper,
+.select-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.filter-input,
+.filter-select {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 14px 20px;
+  padding-left: 44px;
+  /* for icon */
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.select-wrapper .filter-select {
+  padding-left: 20px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.search-icon,
+.select-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-icon {
+  left: 16px;
+}
+
+.select-icon {
+  right: 16px;
+  font-size: 0.8rem;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  border-color: var(--primary);
+  background: rgba(30, 32, 70, 0.4);
+  box-shadow: 0 0 0 3px rgba(112, 0, 255, 0.2);
+}
+
+.platform-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 4px;
+  /* Slight rounded corners for better aesthetics, or 0 for sharp square */
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Tables */
+.table-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  /* Allow horizontal scroll */
+  /* Hide scrollbars if not needed, or auto custom scroll */
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.5s ease;
+}
+
+.table-wrapper::-webkit-scrollbar {
+  display: none;
+  /* Chrome/Safari */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  /* Keep row integrity */
+}
+
+/* Table Head */
+.comparison-table thead {
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.comparison-table th {
+  padding: 20px 24px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Table Body */
+.comparison-table tbody tr {
+  transition: background 0.2s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.comparison-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.comparison-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.comparison-table td {
+  padding: 20px 24px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+/* Specific Columns Styling */
+.firm-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.firm-logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+
+.firm-name {
+  font-weight: 600;
+}
+
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 215, 0, 0.15);
+  color: #ffd700;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.broker-badge {
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.broker-ecn {
+  background: rgba(0, 255, 128, 0.15);
+  color: #00ff80;
+}
+
+.broker-stp {
+  background: rgba(0, 198, 255, 0.15);
+  color: #00c6ff;
+}
+
+.broker-mm {
+  background: rgba(255, 0, 85, 0.15);
+  color: #ff0055;
+}
+
+/* Callout / Footer */
+.connect-with-us {
+  padding: 80px 0;
+}
+
+.callout-container {
+  background: linear-gradient(135deg, rgba(112, 0, 255, 0.1) 0%, rgba(0, 243, 255, 0.1) 100%);
+  border: 1px solid rgba(112, 0, 255, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.callout-container::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(112, 0, 255, 0.2) 0%, transparent 70%);
+  filter: blur(60px);
+  z-index: 0;
+}
+
+.callout-container h2,
+.callout-container p,
+.callout-container .social-links {
+  position: relative;
+  z-index: 1;
+}
+
+.callout-container h2 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.social-links a {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--text-main);
+  transition: var(--transition-smooth);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-links a:hover {
+  background: var(--text-main);
+  color: var(--primary);
+  transform: translateY(-5px);
+}
+
+.footer {
+  padding: 40px 0;
+  border-top: 1px solid var(--glass-border);
+  margin-top: 40px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.foot-links {
+  display: flex;
+  gap: 24px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  h1#hero-title {
+    font-size: 3rem;
+  }
+
+  .nav-links {
+    display: none;
+    /* simple mobile hide for now, usually needs burger */
+  }
+
+  .hero-grid {
+    text-align: center;
+  }
+
+  .hero-left {
+    margin: 0 auto;
+  }
+
+  .hero-ctas {
+    justify-content: center;
+  }
+
+  .filters-container {
+    flex-direction: column;
+  }
+
+  .comparison-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+/ *   F i r m   H e a d e r   &   O f f e r s   S t y l e s   * /     . f i r m - h e a d e r - c a r d    {
+               b a c k g r o u n d :    # 0 b 0 b 0 b ;
+               b o r d e r :    1 p x   s o l i d   r g b a ( 2 5 5 ,    2 5 5 ,    2 5 5 ,    0 . 1 ) ;
+               b o r d e r - r a d i u s :    1 6 p x ;
+               p a d d i n g :    3 0 p x ;
+               m a r g i n - b o t t o m :    3 0 p x ;
+               d i s p l a y :    f l e x ;
+               j u s t i f y - c o n t e n t :    s p a c e - b e t w e e n ;
+               g a p :    4 0 p x ;
+       
+}
+
+         . h e a d e r - t o p    {
+               f l e x :    1 ;
+       
+}
+
+         . f i r m - i d e n t i t y    {
+               d i s p l a y :    f l e x ;
+               a l i g n - i t e m s :    c e n t e r ;
+               g a p :    2 0 p x ;
+               m a r g i n - b o t t o m :    2 5 p x ;
+       
+}
+
+         . f i r m - l o g o - l a r g e    {
+               w i d t h :    8 0 p x ;
+               h e i g h t :    8 0 p x ;
+               b a c k g r o u n d :    # 1 a 1 a 1 a ;
+               b o r d e r - r a d i u s :    1 2 p x ;
+               d i s p l a y :    f l e x ;
+               a l i g n - i t e m s :    c e n t e r ;
+               j u s t i f y - c o n t e n t :    c e n t e r ;
+               o v e r f l o w :    h i d d e n ;
+       
+}
+
+         . f i r m - l o g o - l a r g e   i m g    {
+               w i d t h :    1 0 0 % ;
+               h e i g h t :    1 0 0 % ;
+               o b j e c t - f i t :    c o n t a i n ;
+       
+}
+
+         . f i r m - t i t l e - b l o c k   h 1    {
+               f o n t - s i z e :    2 r e m ;
+               f o n t - w e i g h t :    7 0 0 ;
+               m a r g i n :    0 ;
+               l i n e - h e i g h t :    1 . 2 ;
+       
+}
+
+         . l o v e - c o u n t    {
+               c o l o r :    # f f 4 d 4 d ;
+               f o n t - s i z e :    0 . 9 r e m ;
+               m a r g i n - t o p :    5 p x ;
+       
+}
+
+         . f i r m - s t a t s - r o w    {
+               d i s p l a y :    f l e x ;
+               g a p :    3 0 p x ;
+               f l e x - w r a p :    w r a p ;
+       
+}
+
+         . s t a t - b o x    {
+               d i s p l a y :    f l e x ;
+               f l e x - d i r e c t i o n :    c o l u m n ;
+               g a p :    5 p x ;
+       
+}
+
+         . s t a t - l a b e l    {
+               f o n t - s i z e :    0 . 8 r e m ;
+               c o l o r :    v a r ( - - t e x t - m u t e d ) ;
+       
+}
+
+         . s t a t - v a l u e    {
+               f o n t - s i z e :    0 . 9 5 r e m ;
+               f o n t - w e i g h t :    6 0 0 ;
+       
+}
+
+         / *   R a t i n g   S e c t i o n   i n   H e a d e r   * /     . h e a d e r - r a t i n g - s e c t i o n    {
+               d i s p l a y :    f l e x ;
+               g a p :    3 0 p x ;
+               m i n - w i d t h :    3 0 0 p x ;
+               b o r d e r - l e f t :    1 p x   s o l i d   r g b a ( 2 5 5 ,    2 5 5 ,    2 5 5 ,    0 . 1 ) ;
+               p a d d i n g - l e f t :    3 0 p x ;
+       
+}
+
+         . r a t i n g - d i s p l a y    {
+               t e x t - a l i g n :    c e n t e r ;
+               d i s p l a y :    f l e x ;
+               f l e x - d i r e c t i o n :    c o l u m n ;
+               a l i g n - i t e m s :    c e n t e r ;
+       
+}
+
+         . r a t i n g - n u m b e r    {
+               f o n t - s i z e :    3 r e m ;
+               f o n t - w e i g h t :    7 0 0 ;
+               l i n e - h e i g h t :    1 ;
+       
+}
+
+         . r a t i n g - s t a r s    {
+               c o l o r :    # 9 d 4 e d d ;
+               / *   P u r p l e   a c c e n t   * /             m a r g i n :    5 p x   0 ;
+               f o n t - s i z e :    0 . 9 r e m ;
+       
+}
+
+         . t o t a l - r e v i e w s    {
+               f o n t - s i z e :    0 . 8 r e m ;
+               c o l o r :    v a r ( - - t e x t - m u t e d ) ;
+       
+}
+
+         . r a t i n g - b a r s    {
+               f l e x :    1 ;
+               d i s p l a y :    f l e x ;
+               f l e x - d i r e c t i o n :    c o l u m n ;
+               j u s t i f y - c o n t e n t :    c e n t e r ;
+               g a p :    6 p x ;
+       
+}
+
+         . b a r - r o w    {
+               d i s p l a y :    f l e x ;
+               a l i g n - i t e m s :    c e n t e r ;
+               g a p :    1 0 p x ;
+               f o n t - s i z e :    0 . 7 5 r e m ;
+       
+}
+
+         . s t a r - l a b e l    {
+               m i n - w i d t h :    3 0 p x ;
+               c o l o r :    v a r ( - - t e x t - m u t e d ) ;
+       
+}
+
+         . b a r - t r a c k    {
+               f l e x :    1 ;
+               h e i g h t :    6 p x ;
+               b a c k g r o u n d :    r g b a ( 2 5 5 ,    2 5 5 ,    2 5 5 ,    0 . 1 ) ;
+               b o r d e r - r a d i u s :    3 p x ;
+               o v e r f l o w :    h i d d e n ;
+       
+}
+
+         . b a r - f i l l    {
+               h e i g h t :    1 0 0 % ;
+               b a c k g r o u n d :    # 9 d 4 e d d ;
+       
+}
+
+         . c o u n t    {
+               m i n - w i d t h :    2 5 p x ;
+               t e x t - a l i g n :    r i g h t ;
+               c o l o r :    v a r ( - - t e x t - m u t e d ) ;
+       
+}
+
+         / *   O f f e r s   /   C o u p o n   S e c t i o n   * /     . o f f e r s - c o n t a i n e r    {
+               m a r g i n - b o t t o m :    4 0 p x ;
+       
+}
+
+         . o f f e r - c a r d    {
+               b a c k g r o u n d :    l i n e a r - g r a d i e n t ( 9 0 d e g ,    # 1 a 0 b 2 e   0 % ,    # 0 b 0 b 0 b   1 0 0 % ) ;
+               b o r d e r :    1 p x   s o l i d   # 9 d 4 e d d ;
+               b o r d e r - r a d i u s :    1 6 p x ;
+               p a d d i n g :    2 0 p x   3 0 p x ;
+               d i s p l a y :    f l e x ;
+               a l i g n - i t e m s :    c e n t e r ;
+               j u s t i f y - c o n t e n t :    s p a c e - b e t w e e n ;
+               p o s i t i o n :    r e l a t i v e ;
+               o v e r f l o w :    h i d d e n ;
+       
+}
+
+         . o f f e r - b a d g e    {
+               p o s i t i o n :    a b s o l u t e ;
+               t o p :    - 5 p x ;
+               l e f t :    2 0 p x ;
+               c o l o r :    # f f 4 d 4 d ;
+               / *   f i r e   i c o n   c o l o r   * /             b a c k g r o u n d :    # 3 3 1 0 2 0 ;
+               p a d d i n g :    5 p x   1 0 p x ;
+               b o r d e r - r a d i u s :    0   0   8 p x   8 p x ;
+               f o n t - s i z e :    0 . 9 r e m ;
+               d i s p l a y :    n o n e ;
+               / *   H i d d e n   b a s e d   o n   d e s i g n   i m a g e   w h e r e   i t ' s   a   s m a l l   i c o n   o r   s i m i l a r   * / 
+    
+}
+
+         / *   R e p l i c a t i n g   t h e   ' 2 5 %   O F F '    b a d g e   s t y l e   f r o m   i m a g e   * /     . o f f e r - c a r d : : b e f o r e    {
+               c o n t e n t :    ' '  ;
+               p o s i t i o n :    a b s o l u t e ;
+               l e f t :    0 ;
+               t o p :    0 ;
+               b o t t o m :    0 ;
+               w i d t h :    6 p x ;
+               b a c k g r o u n d :    # 9 d 4 e d d ;
+       
+}
+
+         . o f f e r - c o n t e n t    {
+               d i s p l a y :    f l e x ;
+               f l e x - d i r e c t i o n :    c o l u m n ;
+               g a p :    5 p x ;
+       
+}
+
+         . o f f e r - t i t l e    {
+               f o n t - s i z e :    1 . 5 r e m ;
+               f o n t - w e i g h t :    7 0 0 ;
+               c o l o r :    # f f e a e a ;
+       
+}
+
+         . o f f e r - d e s c    {
+               c o l o r :    v a r ( - - t e x t - m u t e d ) ;
+               f o n t - s i z e :    0 . 9 5 r e m ;
+       
+}
+
+         . f i r m - m i n i - b a d g e    {
+               d i s p l a y :    f l e x ;
+               a l i g n - i t e m s :    c e n t e r ;
+               g a p :    1 0 p x ;
+               / *   T h i s   c r e a t e s   t h e   m i d d l e   s e c t i o n   s h o w i n g   f i r m   l o g o   +   r a t i n g   a g a i n   i f   n e e d e d ,
+                       b u t   b a s e d   o n   i m a g e   i t   l o o k s   l i k e   j u s t   t i t l e / d e s c   a n d   c o d e .                     K e e p i n g   s i m p l i f i e d .   * /             d i s p l a y :    n o n e ;
+       
+}
+
+         . c o u p o n - a c t i o n    {
+               b a c k g r o u n d :    r g b a ( 1 5 7 ,    7 8 ,    2 2 1 ,    0 . 1 5 ) ;
+               b o r d e r :    1 p x   d a s h e d   # 9 d 4 e d d ;
+               p a d d i n g :    1 0 p x   2 0 p x ;
+               b o r d e r - r a d i u s :    8 p x ;
+               c o l o r :    # d 0 a e e 6 ;
+               f o n t - w e i g h t :    6 0 0 ;
+       
+}
+
+         . c o d e - t e x t    {
+               c o l o r :    # f f f ;
+               m a r g i n - l e f t :    5 p x ;
+               f o n t - f a m i l y :    m o n o s p a c e ;
+               f o n t - s i z e :    1 . 1 r e m ;
+       
+}
+
+         @ m e d i a   ( m a x - w i d t h :   9 0 0 p x )    {
+               . f i r m - h e a d e r - c a r d    {
+                         f l e x - d i r e c t i o n :    c o l u m n ;
+                 
+  }
+
+                   . h e a d e r - r a t i n g - s e c t i o n    {
+                         b o r d e r - l e f t :    n o n e ;
+                         b o r d e r - t o p :    1 p x   s o l i d   r g b a ( 2 5 5 ,    2 5 5 ,    2 5 5 ,    0 . 1 ) ;
+                         p a d d i n g - l e f t :    0 ;
+                         p a d d i n g - t o p :    2 0 p x ;
+                         f l e x - d i r e c t i o n :    c o l u m n ;
+                 
+  }
+
+                   . r a t i n g - d i s p l a y    {
+                         f l e x - d i r e c t i o n :    r o w ;
+                         j u s t i f y - c o n t e n t :    c e n t e r ;
+                         g a p :    2 0 p x ;
+                 
+  }
+
+       
+}
+
+     

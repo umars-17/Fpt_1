@@ -1,0 +1,1940 @@
+{
+    "Shark Funded": {
+        "header_info": {
+            "logo": "../static/assets/logos/Shark funded/v7dxRPYVny1Ba7WTOiPzbarstIM.avif",
+            "ceo": "Mohammed Ibrahim Shaikh",
+            "country": "UAE",
+            "trust_pilot": "4",
+            "date_created": "2025",
+            "years_in_operation": "1",
+            "rating": {
+                "score": 4,
+                "total_reviews": 35,
+                "breakdown": {
+                    "1": 1,
+                    "2": 1,
+                    "3": 3,
+                    "4": 10,
+                    "5": 20
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Exclusive Offer",
+                "description": "Get 15% off with our code",
+                "code": "SHARK15"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ECN",
+            "platform": [
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Funding Pips": {
+        "header_info": {
+            "logo": "../static/assets/logos/funding pups/FundingPips/FundingPips_idoG8HR9sT_0.png",
+            "ceo": "Khaled Ayesh",
+            "country": "UAE",
+            "trust_pilot": "4.8",
+            "date_created": "2014",
+            "years_in_operation": "12",
+            "rating": {
+                "score": 4.5,
+                "total_reviews": 1234,
+                "breakdown": {
+                    "1": 10,
+                    "2": 10,
+                    "3": 30,
+                    "4": 150,
+                    "5": 1000
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "5% OFF",
+                "description": "5% off on all challenges",
+                "code": "FP5"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ACG Markets",
+            "platform": [
+                "MT5",
+                "MatchTrader",
+                "cTrader"
+            ],
+            "payment_methods": [
+                "Apple Pay",
+                "Credit/Debit Card",
+                "Crypto",
+                "Google Pay",
+                "PayPal"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Riseworks",
+                "Wise"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD"
+            ],
+            "assets": [
+                "FX",
+                "Metals",
+                "Indices",
+                "Energy"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "n/a",
+                "one_step": "1:30",
+                "two_steps": "1:100",
+                "three_steps": "1:50"
+            },
+            {
+                "assets": "Metals",
+                "instant": "n/a",
+                "one_step": "1:9",
+                "two_steps": "1:30",
+                "three_steps": "1:9"
+            },
+            {
+                "assets": "Indices",
+                "instant": "n/a",
+                "one_step": "1:10",
+                "two_steps": "1:20",
+                "three_steps": "1:10"
+            },
+            {
+                "assets": "Energy",
+                "instant": "n/a",
+                "one_step": "1:10",
+                "two_steps": "1:10",
+                "three_steps": "1:10"
+            }
+        ],
+        "commissions": {
+            "description": "Commissions are changed per lot for round turn."
+        },
+        "consistency_rules": {
+            "description": "The on-demand payout option includes a 40% consistency rule requirement and a minimum of 2% gross profit."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "All accounts will be deactivated after 30 days of inactivity.",
+                "To avoid deactivation, log in and maintain an active connection.",
+                "Once deactivated, accounts cannot be restored."
+            ],
+            "all_or_nothing": [
+                "All or nothing practices are prohibited."
+            ],
+            "average_trade_duration": [
+                "Traders must ensure that the average duration of all their trades exceeds 2 minutes.",
+                "At least 50% of the requested profit must come from trades that exceed 2 minutes."
+            ],
+            "news_trading": [
+                "For Alpha One, Alpha pro 6% and Alpha Three accounts, trading around high-impact news is restricted to 5 minutes before or after the news release. News trading is allowed in all evaluation program without any restriction."
+            ],
+            "drawdown_adjustment": [
+                "If your 6% trailing Max Drawdown resets to the initial balance after reaching a 6% profit, maintain a profit buffer to keep trading.",
+                "Withdrawing all profits will result in account closure."
+            ],
+            "risk_management": [
+                "Consistently losing or risking 2% or more in a single trade or sequence of trades closed around the same time is prohibited."
+            ],
+            "qualified_analyst": [
+                "$300,000 is the MAXIMUM allocation per trading strategy on a Qualified Analyst Account. \"strategy\" is defined as the assets themselves."
+            ],
+            "copy_trading": [
+                "Allowed."
+            ]
+        },
+        "payout_policy": {
+            "description": "Payouts are processed within 24 hours."
+        },
+        "restricted_countries": [
+            "Afghanistan",
+            "Cuba",
+            "Iran",
+            "North Korea",
+            "Syria",
+            "USA (some states)"
+        ]
+    },
+    "Alpha Futures": {
+        "header_info": {
+            "logo": "../static/assets/logos/alpha futures/Alpha Futures/Alpha Futures_idfdwfssmp_0.png",
+            "ceo": "Andrew Blaylock & George Kohler",
+            "country": "UK",
+            "trust_pilot": "4.9",
+            "date_created": "2024",
+            "years_in_operation": "2",
+            "rating": {
+                "score": 4.9,
+                "total_reviews": 2000,
+                "breakdown": {
+                    "1": 66,
+                    "2": 9,
+                    "3": 33,
+                    "4": 157,
+                    "5": 1735
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "25% OFF",
+                "description": "25% off on Alpha One challenges",
+                "code": "PFM1"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ACG Markets",
+            "platform": [
+                "Tradovate",
+                "ProjectX",
+                "Quantower"
+            ],
+            "payment_methods": [
+                "Apple Pay",
+                "Credit/Debit Card",
+                "Crypto",
+                "Google Pay",
+                "PayPal"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Riseworks",
+                "Wise"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD"
+            ],
+            "assets": [
+                "FX",
+                "Metals",
+                "Indices",
+                "Energy"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "n/a",
+                "one_step": "1:30",
+                "two_steps": "1:100",
+                "three_steps": "1:50"
+            },
+            {
+                "assets": "Metals",
+                "instant": "n/a",
+                "one_step": "1:9",
+                "two_steps": "1:30",
+                "three_steps": "1:9"
+            },
+            {
+                "assets": "Indices",
+                "instant": "n/a",
+                "one_step": "1:10",
+                "two_steps": "1:20",
+                "three_steps": "1:10"
+            },
+            {
+                "assets": "Energy",
+                "instant": "n/a",
+                "one_step": "1:10",
+                "two_steps": "1:10",
+                "three_steps": "1:10"
+            }
+        ],
+        "commissions": {
+            "description": "Commissions are charged per lot for round turn."
+        },
+        "consistency_rules": {
+            "description": "The on-demand payout option includes a 40% consistency rule requirement and a minimum of 2% gross profit."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "All accounts will be deactivated after 30 days of inactivity."
+            ],
+            "all_or_nothing": [
+                "All or nothing practices are prohibited."
+            ],
+            "average_trade_duration": [
+                "Traders must ensure that the average duration of all their trades exceeds 2 minutes."
+            ]
+        },
+        "payout_policy": {
+            "description": "Payouts are processed within 24 hours."
+        },
+        "restricted_countries": [
+            "Afghanistan",
+            "Cuba",
+            "Iran",
+            "North Korea",
+            "Syria"
+        ]
+    },
+    "City Traders Imperium": {
+        "header_info": {
+            "logo": "../static/assets/logos/city traders/City Traders Imperium/City Traders Imperium_id8LLfcRLu_2.jpeg",
+            "ceo": "Martin Najat and Daniel Martin",
+            "country": "UAE",
+            "trust_pilot": "4.3",
+            "date_created": "2018",
+            "years_in_operation": "8",
+            "rating": {
+                "score": 4.3,
+                "total_reviews": 987,
+                "breakdown": {
+                    "1": 29,
+                    "2": 19,
+                    "3": 49,
+                    "4": 197,
+                    "5": 690
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "STP",
+            "platform": [
+                "MT5",
+                "MatchTrader",
+                "cTrader"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Blueberry Funded": {
+        "header_info": {
+            "logo": "../static/assets/logos/blueberry/Blueberry Funded/q33esngsfhdym2iyfdixk5mw.webp",
+            "ceo": "Dean Hyde and Marcus Fetherston",
+            "country": "Vanuatu",
+            "trust_pilot": "4.4",
+            "date_created": "2024",
+            "years_in_operation": "1",
+            "rating": {
+                "score": 4.4,
+                "total_reviews": 892,
+                "breakdown": {
+                    "1": 26,
+                    "2": 17,
+                    "3": 44,
+                    "4": 178,
+                    "5": 624
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ECN",
+            "platform": [
+                "MT5",
+                "DXTrade",
+                "TradeLocker"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "We Master Trades": {
+        "header_info": {
+            "logo": "../static/assets/logos/we master/WeMasterTrade/WeMasterTrade_id-GU5XW9n_2.jpeg",
+            "ceo": "Andrew Anth",
+            "country": "Saint Lucia",
+            "trust_pilot": "4.1",
+            "date_created": "Jan 2021",
+            "years_in_operation": "3",
+            "rating": {
+                "score": 4.1,
+                "total_reviews": 654,
+                "breakdown": {
+                    "1": 19,
+                    "2": 13,
+                    "3": 32,
+                    "4": 130,
+                    "5": 457
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "STP",
+            "platform": [
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Quant Tekel": {
+        "header_info": {
+            "logo": "../static/assets/logos/quant tekel/QuantTekel/QuantTekel_id2oX1VMFS_3.jpeg",
+            "ceo": "Tanswell Sassman",
+            "country": "South Africa",
+            "trust_pilot": "3.8",
+            "date_created": "2023",
+            "years_in_operation": "2",
+            "rating": {
+                "score": 3.8,
+                "total_reviews": 528,
+                "breakdown": {
+                    "1": 15,
+                    "2": 10,
+                    "3": 26,
+                    "4": 104,
+                    "5": 373
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "Market Maker",
+            "platform": [
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Elite Trader Funding": {
+        "header_info": {
+            "logo": "../static/assets/logos/elite trade/ETF.jpg",
+            "ceo": "Kanwal Singh",
+            "country": "USA",
+            "trust_pilot": "3.8",
+            "date_created": "Jan 2019",
+            "years_in_operation": "5",
+            "rating": {
+                "score": 3.8,
+                "total_reviews": 984,
+                "breakdown": {
+                    "1": 24,
+                    "2": 16,
+                    "3": 40,
+                    "4": 162,
+                    "5": 742
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ECN",
+            "platform": [
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "My Funded Futures": {
+        "header_info": {
+            "logo": "../static/assets/logos/My Funded Future/MFFULogo1.png",
+            "ceo": "Matthew Leech",
+            "country": "USA",
+            "trust_pilot": "4.9",
+            "date_created": "2023",
+            "years_in_operation": "2",
+            "rating": {
+                "score": 4.9,
+                "total_reviews": 14426,
+                "breakdown": {
+                    "1": 17,
+                    "2": 11,
+                    "3": 29,
+                    "4": 117,
+                    "5": 14252
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "Market Maker",
+            "platform": [
+                "Tradovate",
+                "Quantower"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Blue Guardian Futures": {
+        "header_info": {
+            "logo": "../static/assets/logos/blue guardian futures shaayd/Blue Guardian/Blue Guardian_id-UDzothe_3.jpeg",
+            "ceo": "Sean Bainton",
+            "country": "Cyprus",
+            "trust_pilot": "4.3",
+            "date_created": "Jan 2020",
+            "years_in_operation": "4",
+            "rating": {
+                "score": 4.3,
+                "total_reviews": 701,
+                "breakdown": {
+                    "1": 21,
+                    "2": 14,
+                    "3": 35,
+                    "4": 140,
+                    "5": 490
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ECN",
+            "platform": [
+                "MT4",
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "TopStep": {
+        "header_info": {
+            "logo": "../static/assets/logos/topstep/Topstep/Topstep_idr6eS_RgS_0.jpeg",
+            "ceo": "Michael Patak",
+            "country": "USA",
+            "trust_pilot": "3.6",
+            "date_created": "2012",
+            "years_in_operation": "14",
+            "rating": {
+                "score": 3.6,
+                "total_reviews": 13129,
+                "breakdown": {
+                    "1": 34,
+                    "2": 23,
+                    "3": 58,
+                    "4": 231,
+                    "5": 12783
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ECN",
+            "platform": [
+                "TopstepX"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Apex Trader": {
+        "header_info": {
+            "logo": "../static/assets/logos/apex trade/Apex Trader Funding/Apex Trader Funding_idLEtgquPI_2.jpeg",
+            "ceo": "Michael Patak",
+            "country": "USA",
+            "trust_pilot": "4.4",
+            "date_created": "2021",
+            "years_in_operation": "5",
+            "rating": {
+                "score": 4.4,
+                "total_reviews": 17000,
+                "breakdown": {
+                    "1": 19,
+                    "2": 13,
+                    "3": 31,
+                    "4": 126,
+                    "5": 16811
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "STP",
+            "platform": [
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Funding Ticks": {
+        "header_info": {
+            "logo": "../static/assets/logos/funding ticks/FundingTicks/FundingTicks_idxxMSCVD2_0.png",
+            "ceo": "Khaled Ayesh",
+            "country": "UAE",
+            "trust_pilot": "2.9",
+            "date_created": "2025",
+            "years_in_operation": "1",
+            "rating": {
+                "score": 2.9,
+                "total_reviews": 1700,
+                "breakdown": {
+                    "1": 14,
+                    "2": 9,
+                    "3": 24,
+                    "4": 99,
+                    "5": 1554
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ECN",
+            "platform": [
+                "TRADOVATE"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "PropShop Traders": {
+        "header_info": {
+            "logo": "../static/assets/logos/propshop/PropShopTrader/PropShopTrader_idcIkhaSyZ_0.jpeg",
+            "ceo": "Sean Kozak",
+            "country": "UK",
+            "trust_pilot": "3.5",
+            "date_created": "2025",
+            "years_in_operation": "1",
+            "rating": {
+                "score": 3.5,
+                "total_reviews": 256,
+                "breakdown": {
+                    "1": 18,
+                    "2": 12,
+                    "3": 30,
+                    "4": 122,
+                    "5": 74
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "STP",
+            "platform": [
+                "Rithmic",
+                "Tickblaze"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Klein Funding": {
+        "header_info": {
+            "logo": "../static/assets/logos/klein funding/Klein Funding/Klein Funding_idw9FrExx-_2.jpeg",
+            "ceo": "Rich Hinkhouse",
+            "country": "UK",
+            "trust_pilot": "4.1",
+            "date_created": "2024",
+            "years_in_operation": "1",
+            "rating": {
+                "score": 4.1,
+                "total_reviews": 545,
+                "breakdown": {
+                    "1": 16,
+                    "2": 10,
+                    "3": 27,
+                    "4": 109,
+                    "5": 383
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "Market Maker",
+            "platform": [
+                "Bybit"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Mubite": {
+        "header_info": {
+            "logo": "../static/assets/logos/Mubite/Mubite_1.webp",
+            "ceo": "Peter Andreas",
+            "country": "Czech Republic",
+            "trust_pilot": "4.5",
+            "date_created": "2024",
+            "years_in_operation": "2",
+            "rating": {
+                "score": 4.5,
+                "total_reviews": 54,
+                "breakdown": {
+                    "1": 2,
+                    "2": 1,
+                    "3": 3,
+                    "4": 10,
+                    "5": 38
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome Offer",
+                "description": "Get started with a discount",
+                "code": "WELCOME10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ECN",
+            "platform": [
+                "Bybit"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Indices",
+                "Commodities"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard consistency rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)",
+            "OFAC Sanctioned Countries"
+        ]
+    },
+    "Funded Trader Markets": {
+        "header_info": {
+            "logo": "../static/assets/logos/funded trader/Funded Trader Markets/Funded Trader Markets_idxlYL2gRD_1.jpeg",
+            "ceo": "CEO Name",
+            "country": "Cyprus",
+            "trust_pilot": "4.3",
+            "date_created": "2020",
+            "years_in_operation": "4",
+            "rating": {
+                "score": 4.3,
+                "total_reviews": 743,
+                "breakdown": {
+                    "1": 20,
+                    "2": 10,
+                    "3": 40,
+                    "4": 150,
+                    "5": 523
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "10% OFF",
+                "description": "Get started with a discount",
+                "code": "FUNDED10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "ECN",
+            "platform": [
+                "MT5",
+                "cTrader"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Metals",
+                "Indices",
+                "Crypto"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)"
+        ]
+    },
+    "Next Level Funded": {
+        "header_info": {
+            "logo": "../static/assets/logos/next level/Next Level Funded/Next Level Funded_idLUBeWXXO_0.png",
+            "ceo": "CEO Name",
+            "country": "UK",
+            "trust_pilot": "4.2",
+            "date_created": "2021",
+            "years_in_operation": "3",
+            "rating": {
+                "score": 4.2,
+                "total_reviews": 678,
+                "breakdown": {
+                    "1": 20,
+                    "2": 10,
+                    "3": 30,
+                    "4": 120,
+                    "5": 498
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "15% OFF",
+                "description": "Special offer for new traders",
+                "code": "NEXTLEVEL15"
+            }
+        ],
+        "firm_overview": {
+            "broker": "STP",
+            "platform": [
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Metals",
+                "Indices",
+                "Crypto"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)"
+        ]
+    },
+    "Blue Guardian": {
+        "header_info": {
+            "logo": "../static/assets/logos/blue guardian/Blue Guardian Futures/Blue Guardian Futures_idbqAwOfHc_2.jpeg",
+            "ceo": "CEO Name",
+            "country": "Cyprus",
+            "trust_pilot": "4.2",
+            "date_created": "2021",
+            "years_in_operation": "3",
+            "rating": {
+                "score": 4.2,
+                "total_reviews": 756,
+                "breakdown": {
+                    "1": 20,
+                    "2": 15,
+                    "3": 35,
+                    "4": 140,
+                    "5": 546
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "15% OFF",
+                "description": "Special offer for new traders",
+                "code": "BLUEGU15"
+            }
+        ],
+        "firm_overview": {
+            "broker": "Market Maker",
+            "platform": [
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD",
+                "Forex"
+            ],
+            "assets": [
+                "FX",
+                "Metals",
+                "Indices",
+                "Crypto"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "$3 per lot"
+        },
+        "consistency_rules": {
+            "description": "Standard rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)"
+        ]
+    },
+    "PIPSTONE": {
+        "header_info": {
+            "logo": "../static/assets/logos/Pipstone/pipstone.png",
+            "ceo": "Umair Raja",
+            "country": "UAE",
+            "trust_pilot": "4.4",
+            "date_created": "2025",
+            "years_in_operation": "1",
+            "rating": {
+                "score": 4.4,
+                "total_reviews": 82,
+                "breakdown": {
+                    "1": 2,
+                    "2": 1,
+                    "3": 4,
+                    "4": 15,
+                    "5": 60
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "12% OFF",
+                "description": "Welcome bonus",
+                "code": "PIPSTO12"
+            }
+        ],
+        "firm_overview": {
+            "broker": "Unknown",
+            "platform": [
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD"
+            ],
+            "assets": [
+                "FX",
+                "Metals",
+                "Indices",
+                "Crypto"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "Variable"
+        },
+        "consistency_rules": {
+            "description": "Standard rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)"
+        ]
+    },
+    "NEXT GEN FUNDING": {
+        "header_info": {
+            "logo": "../static/assets/logos/Next gen funding/next_gen.jpg",
+            "ceo": "Remy King",
+            "country": "Saint Lucia",
+            "trust_pilot": "0",
+            "date_created": "2026",
+            "years_in_operation": "1",
+            "rating": {
+                "score": 0,
+                "total_reviews": 0,
+                "breakdown": {
+                    "1": 0,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0,
+                    "5": 0
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "8% OFF",
+                "description": "Get started with a discount",
+                "code": "NEXTGE8"
+            }
+        ],
+        "firm_overview": {
+            "broker": "Unknown",
+            "platform": [
+                "mt5",
+                "C TRADER"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD"
+            ],
+            "assets": [
+                "FX",
+                "Metals",
+                "Indices",
+                "Crypto"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "Variable"
+        },
+        "consistency_rules": {
+            "description": "Standard rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)"
+        ]
+    },
+    "FUNDED FUTURES NETWORK": {
+        "header_info": {
+            "logo": "../static/assets/logos/Funded future network/FFN.png",
+            "ceo": "Kevin Swart",
+            "country": "usa",
+            "trust_pilot": "0",
+            "date_created": "2022",
+            "years_in_operation": "3",
+            "rating": {
+                "score": 0,
+                "total_reviews": 0,
+                "breakdown": {
+                    "1": 0,
+                    "2": 0,
+                    "3": 0,
+                    "4": 0,
+                    "5": 0
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "10% OFF",
+                "description": "Get started with a discount",
+                "code": "FFN10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "Unknown",
+            "platform": [
+                "Quantower",
+                "EdgeProX",
+                "MotiveWave",
+                "NinjaTrader"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "Futures"
+            ],
+            "assets": [
+                "Futures"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "Futures",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "Variable"
+        },
+        "consistency_rules": {
+            "description": "Standard rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)"
+        ]
+    },
+    "PIPSTONE": {
+        "header_info": {
+            "logo": "../static/assets/logos/Pipstone/pipstone.png",
+            "ceo": "Unknown",
+            "country": "UAE",
+            "trust_pilot": "0",
+            "date_created": "2025",
+            "years_in_operation": "1",
+            "rating": {
+                "score": 4.4,
+                "total_reviews": 82,
+                "breakdown": {
+                    "1": 0,
+                    "2": 0,
+                    "3": 0,
+                    "4": 10,
+                    "5": 72
+                }
+            }
+        },
+        "offers": [
+            {
+                "title": "Welcome",
+                "description": "Join today",
+                "code": "PIP10"
+            }
+        ],
+        "firm_overview": {
+            "broker": "Unknown",
+            "platform": [
+                "MT4",
+                "MT5"
+            ],
+            "payment_methods": [
+                "Credit Card",
+                "Crypto"
+            ],
+            "payout_methods": [
+                "Bank Transfer",
+                "Crypto"
+            ]
+        },
+        "instruments_and_assets": {
+            "type_of_instruments": [
+                "CFD"
+            ],
+            "assets": [
+                "FX",
+                "Metals",
+                "Indices",
+                "Crypto"
+            ]
+        },
+        "leverage": [
+            {
+                "assets": "FX",
+                "instant": "1:30",
+                "one_step": "1:100",
+                "two_steps": "1:100",
+                "three_steps": "1:100"
+            }
+        ],
+        "commissions": {
+            "description": "Variable"
+        },
+        "consistency_rules": {
+            "description": "Standard rules apply."
+        },
+        "firm_rules": {
+            "inactivity_rule": [
+                "30 days"
+            ]
+        },
+        "payout_policy": {
+            "description": "Bi-weekly payouts."
+        },
+        "restricted_countries": [
+            "USA (Restricted States)"
+        ]
+    }
+}

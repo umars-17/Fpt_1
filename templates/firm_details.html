@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firm Details | FX Prop Traders</title>
+    <meta name="description" content="Detailed information about the prop firm." />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/new_homepage.css') }}" />
+    <!-- Reusing existing CSS and adding a few specific styles inline or in a new file if needed. For now using new_homepage.css -->
+    <link rel="icon" href="{{ url_for('static', filename='assets/favicon_io/favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/firm_details.css') }}" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='assets/fpt_logo.jpg') }}" alt="FX Prop Traders"
+                    class="brand-logo" />
+                <span>FX Prop Traders</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}#firms">Firms</a>
+                <a href="{{ url_for('home') }}#compare-firm">Compare Firm</a>
+                <a href="{{ url_for('home') }}#payout">Payout</a>
+                <a href="{{ url_for('home') }}#reviews">Reviews</a>
+                <a href="{{ url_for('home') }}#about">About</a>
+
+                <!-- Tools Dropdown -->
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">
+                        Tools <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('consistency_calculator') }}">Consistency Calculator</a>
+                        <a href="{{ url_for('news_calendar') }}">News Calendar</a>
+                        <a href="#">Journal</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="nav-cta">
+                <button class="btn_hero" onclick="window.location.href='{{ url_for('login') }}'">
+                    Find Firm
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="details-layout container">
+
+        <!-- Header Card -->
+        <div class="firm-header-card">
+            <div class="firm-header-content">
+                <div class="firm-identity">
+                    <div class="firm-logo-xl">
+                        <img src="{{ firm.header_info.logo }}" alt="{{ firm_name }}">
+                    </div>
+                    <div class="identity-text">
+                        <h1>{{ firm_name }}</h1>
+
+                    </div>
+                </div>
+
+                <div class="firm-stats-grid">
+                    <div class="stat-item">
+                        <span class="label">CEO</span>
+                        <span class="value">{{ firm.header_info.ceo }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Country</span>
+                        <span class="value">
+                            {% set c_upper = firm.header_info.country | upper %}
+                            {% set code = 'ae' if 'UAE' in c_upper else ('gb' if 'UK' in c_upper or 'GREAT BRITAIN' in
+                            c_upper or 'GB' in c_upper else ('us' if 'USA' in c_upper else ('cy' if 'CYPRUS' in c_upper
+                            else 'un'))) %}
+                            <img src="https://flagcdn.com/24x18/{{ code }}.png" alt="flag"
+                                style="vertical-align: middle; margin-right: 6px;">
+                            {{ firm.header_info.country }}
+                        </span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Trust Pilot</span>
+                        <span class="value">{{ firm.header_info.trust_pilot }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Date Created</span>
+                        <span class="value">{{ firm.header_info.date_created }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Years in Operation</span>
+                        <span class="value">{{ firm.header_info.years_in_operation }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Group: Actions + Ratings -->
+            <div class="firm-header-right">
+                <div class="firm-actions">
+                    <button class="btn-action btn-review"
+                        onclick="window.location.href='{{ url_for('submit_review', firm=firm_name) }}'">Leave a
+                        Review</button>
+                    <button class="btn-action btn-buy">Buy</button>
+                </div>
+
+                <div class="firm-rating-box">
+                    <div class="rating-big">{{ firm.header_info.rating.score }}</div>
+                    <div class="stars">
+                        {% for i in range(1, 6) %}
+                        {% if i <= firm.header_info.rating.score|round %}★{% else %}☆{% endif %} {% endfor %} </div>
+                            <div class="total-reviews">{{ firm.header_info.rating.total_reviews }} total reviews</div>
+
+                            <div class="rating-bars">
+                                {% for star in ['5', '4', '3', '2', '1'] %}
+                                <div class="bar-row">
+                                    <span class="star-num">{{ star }}★</span>
+                                    <div class="track">
+                                        <div class="fill"
+                                            style="width: {{ (firm.header_info.rating.breakdown[star] / firm.header_info.rating.total_reviews * 100)|round if firm.header_info.rating.total_reviews > 0 else 0 }}%;">
+                                        </div>
+                                    </div>
+                                    <span class="count">{{ firm.header_info.rating.breakdown[star] }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                    </div>
+                </div>
+
+                <!-- Offers Section (Split Layout) -->
+                {% if firm.offers %}
+                <div class="offers-split-container">
+                    {% for offer in firm.offers %}
+                    <!-- Left: Promo Box -->
+                    <div class="promo-box">
+                        <div class="promo-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="promo-text">5% OFF</div> <!-- Assuming 5% for demo, or offer.title if parsed -->
+                    </div>
+
+                    <!-- Right: Details Bar -->
+                    <div class="coupon-bar">
+                        <div class="bar-left">
+                            <img src="{{ firm.header_info.logo }}" class="tiny-logo" alt="logo">
+                            <div class="tiny-info">
+                                <strong>{{ firm_name }}</strong>
+                                <div class="tiny-rating">
+                                    <span>{{ firm.header_info.rating.score }}</span>
+                                    <span class="tiny-star">★</span>
+                                    <span>{{ firm.header_info.rating.total_reviews }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bar-middle">
+                            {{ offer.description }}
+                        </div>
+
+                        <div class="bar-right">
+                            <div class="code-pill" onclick="copyToClipboard(this, '{{ offer.code }}')">
+                                <span class="code-label">Code</span>
+                                <span class="code-val">{{ offer.code }}</span>
+                                <i class="fa-regular fa-copy"></i>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Main Content Grid -->
+                <div class="content-grid">
+                    <aside class="sidebar">
+                        <nav>
+                            <a href="#overview">Firm Overview</a>
+                            <a href="#instruments">Instruments and Assets</a>
+                            <a href="#leverage">Leverage</a>
+                            <a href="#commissions">Commissions</a>
+                            <a href="#consistency">Consistency Rules</a>
+                            <a href="#rules">Firm Rules</a>
+                            <a href="#payout">Payout Policy</a>
+                            <a href="#restricted">Restricted Countries</a>
+                        </nav>
+                    </aside>
+
+                    <div class="content-sections">
+                        <section id="overview">
+                            <article>
+                                <h3 class="section-title">Firm Overview</h3>
+                                <div class="overview-grid">
+                                    <!-- Broker -->
+                                    <div class="overview-item">
+                                        <span class="overview-label">Broker:</span>
+                                        <div class="overview-value">
+                                            <span class="pill-tag">{{ firm.firm_overview.broker }}</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Platform -->
+                                    <div class="overview-item">
+                                        <span class="overview-label">Platform:</span>
+                                        <div class="overview-value">
+                                            {% for p in firm.firm_overview.platform %}
+                                            <span class="pill-tag">{{ p }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+
+                                    <!-- Payment Methods -->
+                                    <div class="overview-item">
+                                        <span class="overview-label">Payment Methods:</span>
+                                        <div class="overview-value">
+                                            {% for pm in firm.firm_overview.payment_methods %}
+                                            <span class="pill-tag">{{ pm }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+
+                                    <!-- Payout Methods -->
+                                    <div class="overview-item">
+                                        <span class="overview-label">Payout Methods:</span>
+                                        <div class="overview-value">
+                                            {% for pom in firm.firm_overview.payout_methods %}
+                                            <span class="pill-tag">{{ pom }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </section>
+
+                        <section id="instruments">
+                            <h3 class="section-title">Instruments and Assets</h3>
+                            <div class="overview-grid">
+                                <div class="overview-item">
+                                    <span class="overview-label">Type of Instruments:</span>
+                                    <div class="overview-value">
+                                        {% for type in firm.instruments_and_assets.type_of_instruments %}
+                                        <span class="pill-tag">{{ type }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="overview-item">
+                                    <span class="overview-label">Assets:</span>
+                                    <div class="overview-value">
+                                        {% for asset in firm.instruments_and_assets.assets %}
+                                        <span class="pill-tag">{{ asset }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="leverage">
+                            <h3>Leverage</h3>
+                            <table class="details-table">
+                                <thead>
+                                    <tr>
+                                        <th>Assets</th>
+                                        <th>Instant</th>
+                                        <th>1-Step</th>
+                                        <th>2-Steps</th>
+                                        <th>3-Steps</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for lev in firm.leverage %}
+                                    <tr>
+                                        <td>
+                                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                                {% for asset in lev.assets.split(',') %}
+                                                <span class="table-asset-pill">{{ asset.strip() }}</span>
+                                                {% endfor %}
+                                            </div>
+                                        </td>
+                                        <td>{{ lev.instant }}</td>
+                                        <td>{{ lev.one_step }}</td>
+                                        <td>{{ lev.two_steps }}</td>
+                                        <td>{{ lev.three_steps }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <section id="commissions">
+                            <h3>Commissions</h3>
+                            <p>{{ firm.commissions.description }}</p>
+                        </section>
+
+                        <section id="consistency">
+                            <h3>Consistency Rules</h3>
+                            <p>{{ firm.consistency_rules.description }}</p>
+                        </section>
+
+                        <section id="rules">
+                            <h3>Firm Rules</h3>
+                            <div class="rules-block">
+                                <h4>Inactivity Rule</h4>
+                                <ul>
+                                    {% for rule in firm.firm_rules.inactivity_rule %}
+                                    <li>{{ rule }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% if firm.firm_rules.all_or_nothing %}
+                            <div class="rules-block">
+                                <h4>All or Nothing</h4>
+                                <ul>
+                                    {% for rule in firm.firm_rules.all_or_nothing %}
+                                    <li>{{ rule }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+                            {% if firm.firm_rules.average_trade_duration %}
+                            <div class="rules-block">
+                                <h4>Average Trade Duration</h4>
+                                <ul>
+                                    {% for rule in firm.firm_rules.average_trade_duration %}
+                                    <li>{{ rule }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endif %}
+                        </section>
+
+                        <section id="payout">
+                            <h3>Payout Policy</h3>
+                            <p>{{ firm.payout_policy.description }}</p>
+                        </section>
+
+                        <section id="restricted">
+                            <h3>Restricted Countries</h3>
+                            <p>{{ firm.restricted_countries | join(', ') }}</p>
+                        </section>
+                    </div>
+                </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <span>© {{ now_year }} FX Prop Traders. All rights reserved.</span>
+        </div>
+    </footer>
+    <script src="/static/js/firm_scroll.js"></script>
+</body>
+
+</html>

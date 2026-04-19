@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Review | FX Prop Traders</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='assets/favicon_io/favicon.ico') }}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/new_homepage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/submit_review.css') }}">
+
+    <!-- Fonts/Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="spline-bg">
+        <div class="spline-overlay"></div>
+    </div>
+
+    <!-- Duplicate Nav (Ideally should be a base template) -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="/">
+                <img src="{{ url_for('static', filename='assets/fpt_logo.jpg') }}" alt="FX Prop Traders"
+                    class="brand-logo">
+                <span>FX Prop Traders</span>
+            </a>
+            <nav class="nav-links">
+                <a href="/#firms">Firms</a>
+                <a href="/#compare-firm">Compare Firm</a>
+                <a href="/#payout">Payout</a>
+                <a href="/#reviews">Reviews</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container review-container">
+        <div class="review-card glass-card">
+
+            <div class="review-header">
+                <h2>Submit A Review</h2>
+                <div class="step-indicator">
+                    <span class="step-dot active" data-step="1"></span>
+                    <span class="step-dot" data-step="2"></span>
+                    <span class="step-dot" data-step="3"></span>
+                    <span class="step-dot" data-step="4"></span>
+                </div>
+            </div>
+
+            <form id="reviewForm" action="{{ url_for('add_review') }}" method="POST">
+
+                <!-- STEP 1: Firm Selection -->
+                <div class="form-step active" data-step="1">
+                    <h3>Select Firm</h3>
+
+                    <div class="search-firm-group">
+                        <label>Search for a firm</label>
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="firmSearchInput" class="firm-search-input"
+                                placeholder="Search for a firm">
+                            <input type="hidden" id="firmSelect" name="firm_name"
+                                value="{{ selected_firm if selected_firm else '' }}">
+                        </div>
+
+                        <!-- Firm List Container -->
+                        <div class="firm-list-container" id="firmListContainer">
+                            <div class="firm-list-header">
+                                <div class="filter-tabs">
+                                    <button class="filter-tab active" data-filter="all">All (<span id="allCount">{{
+                                            firms|length }}</span>)</button>
+                                    <button class="filter-tab" data-filter="forex">Forex (<span
+                                            id="forexCount">0</span>)</button>
+                                    <button class="filter-tab" data-filter="futures">Futures (<span
+                                            id="futuresCount">0</span>)</button>
+                                </div>
+                                <div class="firm-category-label">ALL FIRMS</div>
+                            </div>
+                            <div class="firm-list" id="firmList">
+                                {% for firm in firms %}
+                                <div class="firm-list-item" data-firm-name="{{ firm.name }}"
+                                    data-assets="{{ firm.assets|lower }}">
+                                    <img src="{{ firm.logo }}" alt="{{ firm.name }}" class="firm-list-logo">
+                                    <span class="firm-list-name">{{ firm.name }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="top-firms-group">
+                        <label>Top Firms</label>
+                        <div class="firm-chips">
+                            {% for firm in top_firms %}
+                            <div class="firm-chip" data-value="{{ firm.name }}">
+                                <img src="{{ firm.logo }}" alt="{{ firm.name }}">
+                                <span>{{ firm.name }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="other-firm-group">
+                        <input type="checkbox" id="otherFirmCheck">
+                        <label for="otherFirmCheck">Other Firm Not Listed</label>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Account Details -->
+                <div class="form-step" data-step="2">
+                    <h3>Details</h3>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="display_name"
+                            value="{{ user.first_name }} {{ user.last_name if user.last_name else '' }}" readonly
+                            class="readonly-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" value="{{ user.email }}" readonly class="readonly-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Size</label>
+                        <input type="text" name="account_size" placeholder="10k, 25k, 100k..." required>
+                        <small>Enter the account value (e.g., "10K" or "10000").</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Evaluation Type</label>
+                        <div class="eval-chips">
+                            <input type="radio" name="evaluation_type" value="Instant" id="eval_instant"
+                                class="hidden-radio">
+                            <label for="eval_instant" class="chip">Instant</label>
+
+                            <input type="radio" name="evaluation_type" value="1 Step" id="eval_1" class="hidden-radio">
+                            <label for="eval_1" class="chip">1 Step</label>
+
+                            <input type="radio" name="evaluation_type" value="2 Steps" id="eval_2" class="hidden-radio"
+                                checked>
+                            <label for="eval_2" class="chip">2 Steps</label>
+
+                            <input type="radio" name="evaluation_type" value="3 Steps" id="eval_3" class="hidden-radio">
+                            <label for="eval_3" class="chip">3 Steps</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Ratings -->
+                <div class="form-step" data-step="3">
+                    <h3>Rate Firm</h3>
+
+                    <div class="rating-grid">
+                        <div class="rating-item">
+                            <label>1. Customer Care</label>
+                            <div class="star-rating" data-input-name="rating_support">
+                                <i class="fa-regular fa-star" data-val="1"></i>
+                                <i class="fa-regular fa-star" data-val="2"></i>
+                                <i class="fa-regular fa-star" data-val="3"></i>
+                                <i class="fa-regular fa-star" data-val="4"></i>
+                                <i class="fa-regular fa-star" data-val="5"></i>
+                                <input type="hidden" name="rating_support" value="0">
+                            </div>
+                        </div>
+
+                        <div class="rating-item">
+                            <label>2. Trading Conditions</label>
+                            <div class="star-rating" data-input-name="rating_conditions">
+                                <i class="fa-regular fa-star" data-val="1"></i>
+                                <i class="fa-regular fa-star" data-val="2"></i>
+                                <i class="fa-regular fa-star" data-val="3"></i>
+                                <i class="fa-regular fa-star" data-val="4"></i>
+                                <i class="fa-regular fa-star" data-val="5"></i>
+                                <input type="hidden" name="rating_conditions" value="0">
+                            </div>
+                        </div>
+
+                        <div class="rating-item">
+                            <label>3. Dashboard / User Friendliness</label>
+                            <div class="star-rating" data-input-name="rating_dashboard">
+                                <i class="fa-regular fa-star" data-val="1"></i>
+                                <i class="fa-regular fa-star" data-val="2"></i>
+                                <i class="fa-regular fa-star" data-val="3"></i>
+                                <i class="fa-regular fa-star" data-val="4"></i>
+                                <i class="fa-regular fa-star" data-val="5"></i>
+                                <input type="hidden" name="rating_dashboard" value="0">
+                            </div>
+                        </div>
+
+                        <div class="rating-item">
+                            <label>4. Payout Process</label>
+                            <div class="star-rating" data-input-name="rating_payout">
+                                <i class="fa-regular fa-star" data-val="1"></i>
+                                <i class="fa-regular fa-star" data-val="2"></i>
+                                <i class="fa-regular fa-star" data-val="3"></i>
+                                <i class="fa-regular fa-star" data-val="4"></i>
+                                <i class="fa-regular fa-star" data-val="5"></i>
+                                <input type="hidden" name="rating_payout" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overall-rating-section">
+                        <label>Overall Rating</label>
+                        <div class="star-rating large" data-input-name="rating">
+                            <i class="fa-star fa-regular" data-val="1"></i>
+                            <i class="fa-star fa-regular" data-val="2"></i>
+                            <i class="fa-star fa-regular" data-val="3"></i>
+                            <i class="fa-star fa-regular" data-val="4"></i>
+                            <i class="fa-star fa-regular" data-val="5"></i>
+                            <input type="hidden" name="rating" value="0" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Review Text -->
+                <div class="form-step" data-step="4">
+                    <h3>Detailed Summary</h3>
+                    <p class="subtitle">Share your real experience with the firm (150 chars minimum).</p>
+
+                    <textarea name="review" rows="6"
+                        placeholder="Share about trading conditions, customer service, payout process..." required
+                        minlength="10"></textarea>
+
+                    <button type="submit" class="btn-submit">Submit Review</button>
+                    <!-- <button type="button" class="btn-back">Back</button> is handled in footer controls -->
+                </div>
+
+                <!-- Controls -->
+                <div class="form-controls">
+                    <button type="button" id="prevBtn" class="btn-secondary" style="display:none;">Back</button>
+                    <button type="button" id="nextBtn" class="btn-primary">Next</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/submit_review.js') }}"></script>
+</body>
+
+</html>

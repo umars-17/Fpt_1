@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News Calendar | FX Prop Traders</title>
+
+    <link rel="icon" href="{{ url_for('static', filename='assets/favicon_io/favicon.ico') }}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/new_homepage.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/news_calendar.css') }}">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="spline-bg" aria-hidden="true">
+        <!-- Reusing the index iframe if appropriate or a static dark bg -->
+        <div class="spline-overlay"></div>
+    </div>
+
+    <!-- NAV (Duplicate of Index Nav for now as there is no base.html) -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="/">
+                <img src="{{ url_for('static', filename='assets/fpt_logo.jpg') }}" alt="FX Prop Traders"
+                    class="brand-logo">
+                <span>FX Prop Traders</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/#firms">Firms</a>
+                <a href="/#compare-firm">Compare Firm</a>
+                <a href="/#payout">Payout</a>
+                <a href="/#reviews">Reviews</a>
+                <a href="/#about">About</a>
+
+                <!-- Tools Dropdown -->
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">
+                        Tools <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('consistency_calculator') }}">Consistency Calculator</a>
+                        <a href="{{ url_for('news_calendar') }}" class="active" style="color:white">News Calendar</a>
+                        <a href="#">Journal</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="nav-cta">
+                {% if user %}
+                <div class="dropdown">
+                    <button class="btn_hero">{{ user.first_name }}</button>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('logout') }}">Logout</a>
+                    </div>
+                </div>
+                {% else %}
+                <button class="btn_hero" onclick="window.location.href='{{ url_for('login') }}';">
+                    Login
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h1>Economic <span class="text-gradient">Calendar</span></h1>
+            <p>Real-time Forex news and economic events to keep you ahead of the market.</p>
+        </section>
+
+        <!-- Calendar Wrapper -->
+        <div class="calendar-wrapper">
+            <!-- Controls -->
+            <div class="calendar-controls">
+                <div class="filter-group">
+                    <span class="filter-label">Timeframe</span>
+                    <div class="date-filters">
+                        <button class="filter-btn active" data-filter="today">Today</button>
+                        <button class="filter-btn" data-filter="tomorrow">Tomorrow</button>
+                        <button class="filter-btn" data-filter="week">This Week</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Impact</span>
+                    <div class="impact-filters">
+                        <button class="impact-filter-btn high active" data-impact="High" title="High Impact">
+                            <i class="fa-solid fa-circle"></i> High
+                        </button>
+                        <button class="impact-filter-btn medium active" data-impact="Medium" title="Medium Impact">
+                            <i class="fa-solid fa-circle"></i> Med
+                        </button>
+                        <button class="impact-filter-btn low active" data-impact="Low" title="Low Impact">
+                            <i class="fa-solid fa-circle"></i> Low
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-group currency-group">
+                    <div class="currency-header">
+                        <span class="filter-label">Currencies</span>
+                        <div class="currency-actions">
+                            <button id="select-all-currencies" class="action-link">All</button>
+                            <button id="clear-all-currencies" class="action-link">None</button>
+                        </div>
+                    </div>
+                    <div id="currency-filters" class="currency-filters">
+                        <!-- Populated by JS -->
+                        <div class="loading-mini">Loading...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading Economic Events...</p>
+            </div>
+
+            <table class="news-table">
+                <thead>
+                    <tr>
+                        <th class="col-time">Time</th>
+                        <th class="col-currency">Cur.</th>
+                        <th class="col-impact">Impact</th>
+                        <th class="col-event">Event</th>
+                        <th class="col-data">Previous</th>
+                        <th class="col-data">Forecast</th>
+                        <th class="col-data">Actual</th>
+                    </tr>
+                </thead>
+                <tbody id="news-table-body">
+                    <!-- Rows populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/news_calendar.js') }}"></script>
+
+</body>
+
+</html>

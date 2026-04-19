@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FX Prop Traders | Elite Prop Firm Funding</title>
+
+    <meta name="description"
+        content="Empowering traders built on trust. Get funded with premium challenges, transparent rules, and fast payouts." />
+
+    <link rel="canonical" href="/" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/new_homepage.css') }}">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/favicon_io/favicon-32x32.png') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/favicon_io/favicon-16x16.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='assets/favicon_io/site.webmanifest') }}">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .assets-cell {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+            min-width: 180px;
+            max-width: 220px;
+        }
+
+        .asset-pill {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            color: #eee;
+            white-space: nowrap;
+        }
+
+        .header-assets {
+            text-align: center !important;
+        }
+
+        .platforms-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .platform-text {
+            font-size: 0.85rem;
+            color: #ccc;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="spline-bg" aria-hidden="true">
+        <iframe src="https://my.spline.design/worldplanet-PYaerNoXdg6h2rZpTPHBZmzR/" loading="lazy"></iframe>
+        <div class="spline-overlay"></div>
+    </div>
+
+    <!-- NAV -->
+    <header class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="/">
+                <img src="{{ url_for('static', filename='assets/fpt_logo.jpg') }}" alt="FX Prop Traders"
+                    class="brand-logo">
+                <span>FX Prop Traders</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#firms">Firms</a>
+                <a href="#compare-firm">Compare Firm</a>
+                <a href="#payout">Payout</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#about">About</a>
+
+                <!-- Tools Dropdown -->
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle">
+                        Tools <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('consistency_calculator') }}">Consistency Calculator</a>
+                        <a href="{{ url_for('news_calendar') }}">News Calendar</a>
+                        <a href="#">Journal</a>
+                    </div>
+                </div>
+            </nav>
+
+            {% if user %}
+            <!-- Profile Dropdown -->
+            <div class="user-dashboard">
+                <div class="profile-dropdown">
+                    <div class="user-avatar dropdown-toggle">
+                        {{ user.first_name[0] | upper }}
+                    </div>
+                    <div class="profile-menu">
+                        <a href="{{ url_for('profile') }}" class="profile-item">
+                            <i class="fa-solid fa-user"></i> My Profile
+                        </a>
+                        <a href="{{ url_for('profile') }}" class="profile-item">
+                            <i class="fa-solid fa-coins"></i> FPT Coins
+                        </a>
+                        <div class="divider"></div>
+                        <a href="{{ url_for('logout') }}" class="profile-item logout">
+                            <i class="fa-solid fa-right-from-bracket"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <button class="btn_hero" onclick="window.location.href='{{ url_for('login') }}';">
+                Login
+            </button>
+            {% endif %}
+        </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-left">
+                    <div class="pill" role="status" aria-live="polite">
+                        Welcome to the beta version
+                    </div>
+                    <h1 id="hero-title"><span class="text-gradient">Platform For Traders And Verified Prop Firms
+                        </span></h1>
+                    <p>Data-driven prop firm reviews supported by an international trading community.</p>
+                    <div class="hero-ctas">
+                        <button class="btn hero-btn"
+                            onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">
+                            Find Firm
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats" aria-label="Key stats">
+                <div class="stat">
+                    <div class="stat-content">
+                        <span class="stat-num">20+</span>
+                        <span class="stat-label">Prop Firms Listed</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-content">
+                        <span class="stat-num">18,OOO+</span>
+                        <span class="stat-label">Verified Traders</span>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-content">
+                        <span class="stat-num">200+</span>
+                        <span class="stat-label">Funded Traders</span>
+                    </div>
+                </div>
+                <div class="stat discount-stat">
+                    <div class="stat-content">
+                        <span class="stat-num">Upto 90%</span>
+                        <span class="stat-label">Discount</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="container pricing">
+
+
+        <!-- Logo Slider -->
+        <div class="logo-slider">
+            <div class="logo-slide-track" id="logo-track">
+                <!-- Logos will be populated by JS -->
+            </div>
+        </div>
+
+        <!-- Asset Class Filters -->
+        <div class="center" style="margin-bottom: 20px;">
+            <div class="pricing-buttons" id="asset-class-buttons">
+                <button class="btn pricing-btn filter-asset-btn" data-asset="CFD">CFD</button>
+                <button class="btn pricing-btn filter-asset-btn" data-asset="Futures">Futures</button>
+                <button class="btn pricing-btn filter-asset-btn" data-asset="Crypto">Crypto</button>
+            </div>
+        </div>
+
+        <div class="center">
+            <div class="pricing-buttons">
+                <button class="btn pricing-btn active" data-table="firms">Firms</button>
+                <button class="btn pricing-btn" data-table="challenges">Challenges</button>
+                <button class="btn pricing-btn" data-table="offer">Offer</button>
+                <button class="btn pricing-btn" data-table="reviews">Reviews</button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="center">
+            <div class="filters-container">
+                <!-- Sort By -->
+                <select id="sort-filter" class="filter-select">
+                    <option value="rank">Sort by Rank</option>
+                    <option value="rating_desc">Rating (High to Low)</option>
+                    <option value="rating_asc">Rating (Low to High)</option>
+                    <option value="name_asc">Name (A-Z)</option>
+                    <option value="name_desc">Name (Z-A)</option>
+                </select>
+
+                <!-- Multi-Select Asset Filter -->
+                <div class="multi-select-container" id="asset-filter-container">
+                    <div class="select-btn" id="asset-select-btn">
+                        <span>Select Assets</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="select-dropdown" id="asset-dropdown">
+                        <!-- Checkboxes populated by JS -->
+                    </div>
+                </div>
+
+                <input type="text" id="firm-search" class="filter-input" placeholder="Search firm name...">
+            </div>
+        </div>
+
+        <!-- Firms Table -->
+        <div class="table-wrapper" id="firms-table">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Firm Name</th>
+                        <th>Rank / Reviews</th>
+                        <th>Country</th>
+                        <th>Years in Operation</th>
+                        <th class="header-assets">Assets</th>
+                        <th>Platforms</th>
+                        <th>Max Allocation</th>
+                        <th>Promo</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Challenges -->
+        <div class="table-wrapper" id="challenges-table" style="display:none">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Firm</th>
+                        <th>Steps</th>
+                        <th>Target</th>
+                        <th>Loss</th>
+                        <th>Split</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Offers -->
+        <div class="table-wrapper" id="offer-table" style="display:none">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Offer</th>
+                        <th>Discount</th>
+                        <th>Valid</th>
+                        <th>Firm</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Reviews Table -->
+        <div class="table-wrapper" id="reviews-table" style="display:none">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Firm</th>
+                        <th>Number of Reviews</th>
+                        <th>Trading Conditions</th>
+                        <th>Customer Care</th>
+                        <th>User Friendliness</th>
+                        <th>Payout Process</th>
+                        <th>Rank</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © <span id="year"></span> FX Prop Traders
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script src="{{ url_for('static', filename='js/table_logic.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/home_scroll.js') }}"></script>
+
+</body>
+
+</html>

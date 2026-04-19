@@ -1,0 +1,14 @@
+[
+  {
+    "offer_name": "New Year Discount",
+    "discount": "20%",
+    "valid_until": "2026-01-31",
+    "firm": "Alpha Funding"
+  },
+  {
+    "offer_name": "Spring Sale",
+    "discount": "15%",
+    "valid_until": "2026-03-15",
+    "firm": "Nova Prop"
+  }
+]
